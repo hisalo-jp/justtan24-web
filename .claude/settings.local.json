@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:justtan24.com)",
+      "WebFetch(domain:step-gate-toyonaka.net)",
+      "WebSearch",
+      "WebFetch(domain:sunlounge.co.jp)",
+      "WebFetch(domain:so-le.com)",
+      "WebFetch(domain:fitreview.jp)",
+      "WebFetch(domain:studio.design)",
+      "WebFetch(domain:musclenavi.com)",
+      "WebFetch(domain:sites.google.com)",
+      "WebFetch(domain:www.hiyake.com)",
+      "WebFetch(domain:www.ch24.jp)",
+      "WebFetch(domain:www.zehitomo.com)",
+      "WebFetch(domain:web.archive.org)",
+      "WebFetch(domain:www.blue-fitness24.com)",
+      "WebFetch(domain:www.grande-tanning.com)",
+      "WebFetch(domain:fitness-meister.com)",
+      "WebFetch(domain:studychain.jp)",
+      "WebFetch(domain:so-le.net)",
+      "WebFetch(domain:pas0na.com)"
+    ]
+  }
+}

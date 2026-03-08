@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://justtan24.com
+
+# Sitemaps
+Sitemap: https://justtan24.com/sitemap.xml
