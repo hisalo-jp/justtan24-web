@@ -24,18 +24,18 @@ export function TestimonialsSection() {
           {REVIEWS.map((review, i) => (
             <motion.div
               key={review.id}
-              className="bg-white rounded-2xl p-7 border border-border-light shadow-sm"
+              className="glossy-card rounded-2xl p-7 border border-white/10 shadow-lg"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.15 }}
             >
-              <Quote className="w-8 h-8 text-accent/20 mb-4" />
-              <p className="text-text-secondary text-sm leading-relaxed mb-6">
+              <Quote className="w-8 h-8 text-cyan-400/40 mb-4" />
+              <p className="text-white/90 text-sm leading-relaxed mb-6 font-medium">
                 {review.text}
               </p>
-              <div className="flex items-center gap-3 pt-4 border-t border-border-light">
-                <div className="relative w-10 h-10 rounded-full overflow-hidden">
+              <div className="flex items-center gap-3 pt-4 border-t border-white/10">
+                <div className="relative w-10 h-10 rounded-full overflow-hidden border border-white/20">
                   <Image
                     src={avatarImages[review.id] || "/images/testimonial-1.jpg"}
                     alt={review.name}
@@ -45,10 +45,10 @@ export function TestimonialsSection() {
                   />
                 </div>
                 <div>
-                  <p className="font-bold text-text-primary text-sm">
+                  <p className="font-bold text-white text-sm">
                     {review.name}
                   </p>
-                  <p className="text-text-muted text-xs">
+                  <p className="text-cyan-400/80 text-xs font-bold mt-0.5">
                     {review.role} / {review.plan}ご利用
                   </p>
                 </div>

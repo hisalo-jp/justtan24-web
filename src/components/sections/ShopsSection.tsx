@@ -1,63 +1,68 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Clock } from "lucide-react";
-import { STORES } from "@/lib/constants";
+import { ArrowRight, MapPin } from "lucide-react";
+import Link from "next/link";
+import { SHOPS_DATA } from "@/lib/shopsData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { JapanMap } from "@/components/ui/JapanMap";
 
 export function ShopsSection() {
   return (
-    <section id="shops" className="section-padding bg-bg-secondary">
+    <section id="shops" className="section-padding bg-bg-secondary relative overflow-hidden">
       <div className="container-site">
         <SectionHeading
-          englishTitle="SHOPS"
-          japaneseTitle="店舗一覧"
-          subtitle="全店舗24時間365日営業・完全無人"
+          englishTitle="NATIONWIDE"
+          japaneseTitle="全国展開中"
+          subtitle="続々と新店舗オープン予定"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {STORES.map((store, i) => (
-            <motion.div
-              key={store.id}
-              className="bg-white rounded-2xl overflow-hidden border border-border-light shadow-sm hover:shadow-md transition-shadow"
+        <div className="flex flex-col lg:flex-row items-center justify-between mt-16 max-w-6xl mx-auto gap-12 lg:gap-20">
+
+          {/* 左側：テキスト＆CTA */}
+          <div className="w-full lg:w-5/12 text-center lg:text-left z-10">
+            <motion.h3
+              className="text-2xl md:text-3xl font-bold text-white mb-6 leading-tight"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              {/* Googleマップ */}
-              <div className="w-full h-48">
-                <iframe
-                  src={`https://maps.google.com/maps?q=${encodeURIComponent(store.mapQuery)}&output=embed&hl=ja`}
-                  className="w-full h-full border-0"
-                  loading="lazy"
-                  title={`${store.name}の地図`}
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
+              日本の日焼け需要を、<br className="max-md:hidden" />全てカバーする。
+            </motion.h3>
 
-              {/* 店舗情報 */}
-              <div className="p-5">
-                <h3 className="font-bold text-text-primary text-lg mb-3">
-                  {store.name}
-                </h3>
-                <div className="space-y-2">
-                  <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                    <p className="text-text-secondary text-sm">
-                      {store.address}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-accent shrink-0" />
-                    <p className="text-text-secondary text-sm">
-                      24時間営業（年中無休）
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <motion.p
+              className="text-white/60 mb-8 leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+            >
+              JUST TAN 24は「日焼けインフラ」として、東京・大阪・新潟・群馬に展開中。さらに2024年内には合計10店舗への出店を予定しています。<br /><br />
+              日本全国、どこに住んでいても「安く、早く、24時間いつでも」焼ける環境を提供し続けます。
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+            >
+              <Link
+                href="/shops"
+                className="group inline-flex items-center justify-center gap-3 bg-white/5 border border-white/20 hover:bg-white/10 text-white font-bold py-4 px-8 rounded-full transition-all duration-300 w-full sm:w-auto"
+              >
+                店舗一覧ページを見る
+                <ArrowRight className="w-5 h-5 text-cyan-400 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </motion.div>
-          ))}
+          </div>
+
+          {/* 右側：日本マップビジュアル */}
+          <div className="w-full lg:w-7/12 mt-10 lg:mt-0 relative">
+            <div className="absolute inset-0 bg-cyan-500/5 blur-[100px] rounded-full pointer-events-none" />
+            <JapanMap />
+          </div>
+
         </div>
       </div>
     </section>

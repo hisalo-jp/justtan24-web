@@ -63,6 +63,36 @@ export default function RootLayout({
         <main>{children}</main>
         <Footer />
         <FloatingCTA />
+
+        {/* Dify Chatbot Configuration and Script */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.difyChatbotConfig = {
+               token: 'MHACbNiou8No3m0I',
+               inputs: {},
+               systemVariables: {},
+               userVariables: {},
+              }
+            `,
+          }}
+        />
+        <script
+          src="https://udify.app/embed.min.js"
+          id="MHACbNiou8No3m0I"
+          defer
+        ></script>
+        <style dangerouslySetInnerHTML={{
+          __html: `
+            #dify-chatbot-bubble-button {
+              background-color: #1C64F2 !important;
+            }
+            #dify-chatbot-bubble-window {
+              width: 24rem !important;
+              height: 40rem !important;
+            }
+          `
+        }} />
       </body>
     </html>
   );

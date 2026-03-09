@@ -26,13 +26,14 @@ export function RepresentativeSection() {
           </h2>
 
           {/* 代表者写真 */}
-          <div className="relative w-28 h-28 rounded-full overflow-hidden mx-auto mb-8 border-2 border-white/20">
+          <div className="relative w-40 h-40 rounded-full overflow-hidden mx-auto mb-8 border-2 border-white/20 shadow-xl">
             <Image
-              src="/images/representative.jpg"
+              src="/images/representative-new.jpg"
               alt={REPRESENTATIVE.name}
               fill
               className="object-cover"
-              sizes="112px"
+              sizes="160px"
+              priority
             />
           </div>
 

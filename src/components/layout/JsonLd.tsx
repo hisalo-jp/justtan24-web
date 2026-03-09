@@ -1,4 +1,5 @@
-import { SITE, STORES, FAQ_ITEMS, PRICING_PLANS } from "@/lib/constants";
+import { SITE, FAQ_ITEMS, PRICING_PLANS } from "@/lib/constants";
+import { SHOPS_DATA } from "@/lib/shopsData";
 
 // Organization構造化データ
 function getOrganizationSchema() {
@@ -13,7 +14,7 @@ function getOrganizationSchema() {
 
 // LocalBusiness構造化データ（各店舗）
 function getLocalBusinessSchemas() {
-  return STORES.map((store) => ({
+  return SHOPS_DATA.map((store) => ({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: `${SITE.name} ${store.name}`,
@@ -24,7 +25,7 @@ function getLocalBusinessSchemas() {
     },
     openingHours: "Mo-Su 00:00-23:59",
     priceRange: `¥${PRICING_PLANS[0].monthlyPriceDisplay}〜¥${PRICING_PLANS[2].monthlyPriceDisplay}/月`,
-    url: SITE.url,
+    url: `${SITE.url}/shops/${store.slug}`,
   }));
 }
 

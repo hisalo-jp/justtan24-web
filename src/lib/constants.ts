@@ -20,10 +20,10 @@ export const SITE = {
 
 // --- ナビゲーション ---
 export const NAV_ITEMS = [
-  { label: "JustTan24とは", href: "#about" },
-  { label: "料金", href: "#pricing" },
-  { label: "マシン", href: "#machine" },
-  { label: "店舗一覧", href: "#shops" },
+  { label: "JustTan24とは", href: "/#about" },
+  { label: "料金", href: "/#pricing" },
+  { label: "マシン", href: "/#machine" },
+  { label: "店舗一覧", href: "/#shops" },
   { label: "ブログ", href: "/blog" },
 ] as const;
 

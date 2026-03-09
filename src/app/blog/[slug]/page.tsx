@@ -1,51 +1,87 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Clock } from "lucide-react";
+import { DUMMY_BLOG_POSTS } from "@/lib/blogData";
 
-// microCMS接続後に動的メタデータに切り替え
-export const metadata: Metadata = {
-  title: "ブログ記事",
-  description: "JustTan24のブログ記事です。",
-};
+export function generateStaticParams() {
+  return DUMMY_BLOG_POSTS.map((post) => ({
+    slug: post.slug,
+  }));
+}
 
-export default function BlogPostPage() {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = DUMMY_BLOG_POSTS.find((p) => p.slug === slug);
+  if (!post) {
+    return {
+      title: "記事が見つかりません",
+    };
+  }
+  return {
+    title: post.title,
+    description: post.description,
+  };
+}
+
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = DUMMY_BLOG_POSTS.find((p) => p.slug === slug);
+
+  if (!post) {
+    notFound();
+  }
+
   return (
     <div className="pt-24 pb-16 md:pt-32 md:pb-24 bg-bg-primary min-h-screen">
-      <div className="container-site">
+      <div className="container-site text-text-primary">
         <div className="max-w-3xl mx-auto">
           {/* パンくず */}
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-accent text-sm font-medium hover:underline mb-8"
+            className="inline-flex items-center gap-2 text-cyan-400 text-sm font-medium hover:underline mb-8 transition-colors hover:text-cyan-300"
           >
             <ArrowLeft className="w-4 h-4" />
             ブログ一覧に戻る
           </Link>
 
-          {/* プレースホルダ */}
-          <div className="bg-white rounded-2xl p-8 md:p-12 border border-border-light shadow-sm">
-            <span className="inline-block text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 rounded-full mb-4">
-              カテゴリ
-            </span>
-            <h1 className="text-2xl md:text-3xl font-bold text-text-primary mb-4">
-              ブログ記事タイトル
-            </h1>
-            <time className="text-text-muted text-sm font-number block mb-8">
-              2026-02-01
-            </time>
-            <div className="prose prose-stone max-w-none">
-              <p className="text-text-secondary leading-relaxed">
-                この記事はmicroCMS接続後に動的コンテンツに切り替わります。
-                microCMSの管理画面から記事を作成・編集してください。
-              </p>
-              <p className="text-text-secondary leading-relaxed mt-4">
-                環境変数 <code>MICROCMS_SERVICE_DOMAIN</code> と{" "}
-                <code>MICROCMS_API_KEY</code> を設定し、
-                <code>src/lib/microcms.ts</code>{" "}
-                のクライアントを利用して記事を取得します。
-              </p>
+          {/* 記事全体を包むダークカード */}
+          <article className="glossy-card rounded-3xl overflow-hidden border border-white/10 shadow-xl">
+            {/* サムネイル画像 */}
+            <div className="w-full aspect-[21/9] md:aspect-[16/9] relative bg-black">
+              <Image
+                src={post.thumbnail}
+                alt={post.title}
+                fill
+                className="object-cover opacity-80"
+                priority
+              />
             </div>
-          </div>
+
+            <div className="p-8 md:p-12 bg-black/40">
+              <header className="mb-10">
+                <span className="inline-block text-xs font-bold text-cyan-400 bg-cyan-400/10 px-3 py-1.5 rounded-full border border-cyan-400/20 mb-6">
+                  {post.category}
+                </span>
+                <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-6 leading-tight">
+                  {post.title}
+                </h1>
+                <div className="flex items-center text-white/50 text-sm font-medium">
+                  <Clock className="w-4 h-4 mr-2" />
+                  <time>{post.publishedAt}</time>
+                </div>
+              </header>
+
+              {/* 記事本文 */}
+              <div
+                className="prose prose-invert prose-cyan max-w-none text-white/80 leading-relaxed
+                           prose-headings:text-white prose-headings:font-bold prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-5
+                           prose-p:mb-6 prose-ul:mb-6 prose-li:mb-2 prose-strong:text-white"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
+            </div>
+          </article>
         </div>
       </div>
     </div>

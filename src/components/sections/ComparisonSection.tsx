@@ -18,23 +18,23 @@ export function ComparisonSection() {
         <div className="max-w-3xl mx-auto">
           {/* PC: テーブル形式 */}
           <motion.div
-            className="hidden md:block bg-white rounded-2xl border border-border-light shadow-sm overflow-hidden"
+            className="hidden md:block w-full max-w-4xl mx-auto shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] rounded-2xl overflow-hidden glossy-card transition-all duration-700"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             {/* ヘッダー */}
-            <div className="grid grid-cols-3 bg-bg-secondary border-b border-border-light">
+            <div className="grid grid-cols-[1.5fr_1fr_1fr] bg-bg-card text-center text-sm text-white">
               <div className="p-5" />
-              <div className="p-5 text-center">
-                <p className="text-text-muted text-xs uppercase tracking-wider mb-1">
-                  一般的な日焼けサロン
+              <div className="p-5 text-center bg-gradient-to-b from-cyan-600/80 to-cyan-800/80 shadow-inner border-b border-white/10">
+                <p className="text-white font-bold text-sm uppercase tracking-wider mb-1">
+                  JUST TAN 24
                 </p>
               </div>
-              <div className="p-5 text-center bg-accent/5 border-l border-accent/10">
-                <p className="text-accent font-bold text-xs uppercase tracking-wider mb-1">
-                  JUST TAN 24
+              <div className="p-5 text-center bg-black/60 border-b border-white/10 flex items-center justify-center">
+                <p className="text-text-muted/80 text-xs uppercase tracking-wider mb-1">
+                  一般的な日焼けサロン
                 </p>
               </div>
             </div>
@@ -43,32 +43,33 @@ export function ComparisonSection() {
             {COMPARISON.items.map((item, i) => (
               <div
                 key={item.label}
-                className={`grid grid-cols-3 ${
-                  i !== COMPARISON.items.length - 1
-                    ? "border-b border-border-light"
+                className={`grid grid-cols-[1.5fr_1fr_1fr] ${i !== COMPARISON.items.length - 1
+                    ? "border-b border-white/10"
                     : ""
-                }`}
+                  }`}
               >
-                <div className="p-5 flex items-center">
-                  <p className="text-sm font-medium text-text-primary">
+                <div className="p-5 flex items-center bg-black/40">
+                  <p className="text-sm font-bold text-text-secondary">
                     {item.label}
                   </p>
                 </div>
-                <div className="p-5 flex items-center justify-center">
-                  <div className="flex items-center gap-2">
-                    <X className="w-4 h-4 text-text-muted/50" />
-                    <p className="text-sm text-text-muted">
-                      {item.competitor}
+                {/* JUST TAN 24 (Left) */}
+                <div className="p-5 flex items-center justify-center bg-cyan-950/20 border-r border-white/10">
+                  <div className="flex items-center gap-2 relative z-10">
+                    <Check className="w-5 h-5 text-cyan-400" />
+                    <p
+                      className={`text-sm ${item.highlight ? "font-black text-cyan-300" : "font-bold text-text-primary"}`}
+                    >
+                      {item.justtan}
                     </p>
                   </div>
                 </div>
-                <div className="p-5 flex items-center justify-center bg-accent/[0.03] border-l border-accent/10">
+                {/* 一般的なサロン (Right) */}
+                <div className="p-5 flex items-center justify-center bg-black/20">
                   <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-accent" />
-                    <p
-                      className={`text-sm ${item.highlight ? "font-bold text-accent" : "font-medium text-text-primary"}`}
-                    >
-                      {item.justtan}
+                    <X className="w-4 h-4 text-text-muted/40" />
+                    <p className="text-sm text-text-muted/60 line-through decoration-1">
+                      {item.competitor}
                     </p>
                   </div>
                 </div>
@@ -77,37 +78,49 @@ export function ComparisonSection() {
           </motion.div>
 
           {/* SP: カード形式 */}
-          <div className="md:hidden space-y-3">
+          <div className="md:hidden space-y-6 max-w-sm mx-auto">
             {COMPARISON.items.map((item, i) => (
               <motion.div
                 key={item.label}
-                className="bg-white rounded-xl p-5 border border-border-light shadow-sm"
+                className="glossy-card rounded-2xl overflow-hidden shadow-lg border border-white/10"
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
               >
-                <p className="text-xs text-text-muted font-medium mb-3">
+                {/* Label Header */}
+                <div className="bg-black/60 text-white text-center py-3 font-bold text-sm border-b border-white/5">
                   {item.label}
-                </p>
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-2">
-                    <X className="w-4 h-4 text-text-muted/40" />
-                    <p className="text-sm text-text-muted line-through">
-                      {item.competitor}
-                    </p>
+                </div>
+
+                <div className="p-4 space-y-4">
+                  {/* JUST TAN 24 */}
+                  <div className="bg-cyan-950/20 p-4 rounded-xl border border-cyan-500/20 flex flex-col items-center">
+                    <p className="text-cyan-400 font-bold text-[10px] mb-2 tracking-widest uppercase">JUST TAN 24</p>
+                    <div className="flex items-center justify-center gap-2 w-full">
+                      <Check className="w-5 h-5 text-cyan-400 shrink-0" />
+                      <p
+                        className={`text-base ${item.highlight ? "font-black text-white" : "font-bold text-text-primary"}`}
+                      >
+                        {item.justtan}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-accent" />
-                    <p
-                      className={`text-sm ${item.highlight ? "font-bold text-accent" : "font-bold text-text-primary"}`}
-                    >
-                      {item.justtan}
-                    </p>
+
+                  {/* 一般的なサロン */}
+                  <div className="bg-black/20 p-4 rounded-xl border border-white/5 flex flex-col items-center">
+                    <p className="text-text-muted/60 font-bold text-[10px] mb-2 tracking-wide">一般的な日焼けサロン</p>
+                    <div className="flex items-center justify-center gap-2 w-full">
+                      <X className="w-4 h-4 text-text-muted/40 shrink-0" />
+                      <p className="text-sm text-text-muted/60 line-through decoration-1">
+                        {item.competitor}
+                      </p>
+                    </div>
                   </div>
                 </div>
+
                 {"justTanNote" in item && item.justTanNote && (
-                  <p className="text-xs text-text-muted mt-1 text-right">
+                  <p className="text-[10px] text-text-muted/80 pb-4 px-4 text-center">
                     {item.justTanNote}
                   </p>
                 )}

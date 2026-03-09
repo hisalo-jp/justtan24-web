@@ -1,10 +1,12 @@
-import { SITE, NAV_ITEMS, STORES } from "@/lib/constants";
+import { SITE, NAV_ITEMS } from "@/lib/constants";
+import { SHOPS_DATA } from "@/lib/shopsData";
+import Link from "next/link";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-text-primary text-white/80 pb-24 md:pb-0">
+    <footer className="bg-bg-dark border-t border-white/5 text-white/80 pb-24 md:pb-0">
       <div className="container-site py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* ブランド情報 */}
@@ -43,14 +45,14 @@ export function Footer() {
               Shops
             </p>
             <ul className="space-y-3">
-              {STORES.map((store) => (
+              {SHOPS_DATA.map((store) => (
                 <li key={store.id}>
-                  <a
-                    href="#shops"
+                  <Link
+                    href={`/shops/${store.slug}`}
                     className="text-sm text-white/60 hover:text-white transition-colors"
                   >
                     {store.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

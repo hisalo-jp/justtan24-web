@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { DUMMY_BLOG_POSTS } from "@/lib/blogData";
 
 export const metadata: Metadata = {
   title: "ブログ",
@@ -9,37 +10,8 @@ export const metadata: Metadata = {
     "日焼けサロンの使い方、効果、アフターケアなど、タンニングに関する情報をお届けします。",
 };
 
-// microCMS未接続時のプレースホルダ記事
-const PLACEHOLDER_POSTS = [
-  {
-    id: "1",
-    slug: "first-tanning-guide",
-    title: "日焼けサロン初体験ガイド｜入店から退店までの流れを徹底解説",
-    description: "初めて日焼けサロンに行く方のための完全ガイド。持ち物、マシンの使い方、適切な時間まで詳しく解説します。",
-    category: "初心者向け",
-    publishedAt: "2026-02-01",
-  },
-  {
-    id: "2",
-    slug: "tanning-machine-types",
-    title: "縦型？横型？日焼けマシンの種類と選び方を完全解説",
-    description: "日焼けマシンにはスタンディング式とベッド式があります。それぞれの特徴と選び方を解説します。",
-    category: "知識",
-    publishedAt: "2026-01-25",
-  },
-  {
-    id: "3",
-    slug: "vitamin-d-tanning",
-    title: "日焼けサロンの意外な健康効果｜ビタミンD生成とセロトニン分泌",
-    description: "紫外線を浴びることで得られるビタミンDの生成やセロトニン分泌について科学的に解説します。",
-    category: "健康",
-    publishedAt: "2026-01-15",
-  },
-];
-
 export default function BlogPage() {
-  // microCMS接続後は getBlogPosts() で取得に切り替え
-  const posts = PLACEHOLDER_POSTS;
+  const posts = DUMMY_BLOG_POSTS;
 
   return (
     <div className="pt-24 pb-16 md:pt-32 md:pb-24 bg-bg-primary min-h-screen">
@@ -64,29 +36,37 @@ export default function BlogPage() {
             <Link
               key={post.id}
               href={`/blog/${post.slug}`}
-              className="group bg-white rounded-2xl overflow-hidden border border-border-light shadow-sm hover:shadow-md transition-all"
+              className="group glossy-card rounded-3xl overflow-hidden border border-white/10 shadow-lg hover:shadow-cyan-500/10 transition-all duration-500 flex flex-col"
             >
               {/* サムネイル */}
-              <div className="w-full aspect-[16/9] bg-bg-secondary flex items-center justify-center">
-                <FileText className="w-10 h-10 text-accent/20" />
+              <div className="w-full aspect-[16/9] bg-black/50 relative overflow-hidden">
+                <Image
+                  src={post.thumbnail}
+                  alt={post.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                />
               </div>
 
               {/* コンテンツ */}
-              <div className="p-5">
-                <span className="inline-block text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 rounded-full mb-3">
-                  {post.category}
-                </span>
-                <h2 className="font-bold text-text-primary text-base mb-2 group-hover:text-accent transition-colors line-clamp-2">
+              <div className="p-6 bg-black/40 flex-1 flex flex-col justify-start">
+                <div className="mb-4">
+                  <span className="inline-block text-xs font-bold text-cyan-400 bg-cyan-400/10 px-3 py-1.5 rounded-full border border-cyan-400/20">
+                    {post.category}
+                  </span>
+                </div>
+                <h2 className="font-bold text-white text-base md:text-lg mb-3 group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug">
                   {post.title}
                 </h2>
-                <p className="text-text-secondary text-sm line-clamp-2 mb-3">
+                <p className="text-white/70 text-sm line-clamp-2 mb-6 leading-relaxed flex-1">
                   {post.description}
                 </p>
-                <div className="flex items-center justify-between">
-                  <time className="text-text-muted text-xs font-number">
+                <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
+                  <time className="text-white/40 text-xs font-number font-medium">
                     {post.publishedAt}
                   </time>
-                  <ArrowRight className="w-4 h-4 text-accent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowRight className="w-5 h-5 text-cyan-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                 </div>
               </div>
             </Link>
